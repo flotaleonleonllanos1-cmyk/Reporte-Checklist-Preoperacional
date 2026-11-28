@@ -103,11 +103,11 @@ const dErr=e=>{const x=new Error(e&&e.message||String(e));x.code=e&&e.code==='pe
 window.__dispDB={collection:n=>{const c=collection(db,DCOL[n]||'disp_'+n);return{
   doc:id=>{const r=id?doc(c,id):doc(c);return{set:d=>setDoc(r,JSON.parse(JSON.stringify(d))).catch(e=>{throw dErr(e)}),delete:()=>deleteDoc(r).catch(e=>{throw dErr(e)})}},
   onSnapshot:(cb,er)=>{DUN.push(onSnapshot(c,s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:s.metadata}),e=>er&&er({code:e.code})))}}}};
-window.__dispXLSX=async(aoa,nombre)=>{await cargarXLSX();const ws=XLSX.utils.aoa_to_sheet(aoa);
+window.__dispXLSX=async(aoa,nombre)=>{aoa=JSON.parse(JSON.stringify(aoa));await cargarXLSX();const ws=XLSX.utils.aoa_to_sheet(aoa);
   ws['!cols']=aoa[0].map((h,c)=>({wch:Math.min(45,Math.max(String(h).length,...aoa.slice(1).map(f=>String(f[c]??'').length))+2)}));
   ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:aoa.length-1,c:aoa[0].length-1}})};
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Histórico');XLSX.writeFile(wb,nombre);};
-window.__dispXLSXm=async(hojas,nombre)=>{
+window.__dispXLSXm=async(hojas,nombre)=>{hojas=JSON.parse(JSON.stringify(hojas));
   // xlsx-js-style: misma API de SheetJS + estilos de celda (colores)
   if(!window.__XS){try{await new Promise((ok,er)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';s.onload=ok;s.onerror=er;document.head.appendChild(s)});window.__XS=1}catch(e){await cargarXLSX()}}
   const B={style:'thin',color:{rgb:'9AA5B1'}},BR={top:B,bottom:B,left:B,right:B};
@@ -122,7 +122,8 @@ window.__dispXLSXm=async(hojas,nombre)=>{
           :{border:BR,alignment:{vertical:'top',wrapText:true}};}});
     XLSX.utils.book_append_sheet(wb,ws,h.n)});
   XLSX.writeFile(wb,nombre);};
-window.__dispXLSXdash=async(D,nombre)=>{
+window.__dispXLSXdash=async(D,nombre)=>{D=JSON.parse(JSON.stringify(D)); // copia en esta ventana (los arreglos del marco no los reconoce ExcelJS)
+
   if(!window.ExcelJS)await new Promise((ok,er)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';s.onload=ok;s.onerror=er;document.head.appendChild(s)});
   const wb=new ExcelJS.Workbook();wb.creator='LLANOS';
   const AZ='FF1F3A5F',MO='FFE1AD01',BL='FFFFFFFF',B={style:'thin',color:{argb:'FF9AA5B1'}},BR={top:B,left:B,bottom:B,right:B};
@@ -141,7 +142,7 @@ window.__dispXLSXdash=async(D,nombre)=>{
     T.f.forEach(f=>{f.forEach((v,c)=>{const x=ds.getCell(r,c+1);x.value=v;x.border=BR;if(T.pct===c)x.numFmt='0.0%';});
       if(T.pct!==undefined&&f[T.pct]<.93)for(let c=1;c<=T.h.length;c++)ds.getCell(r,c).fill={type:'pattern',pattern:'solid',fgColor:{argb:MO}};r++;});r+=2;});
   // ---- Histórico ----
-  const hs=wb.addWorksheet('Histórico',{views:[{state:'frozen',ySplit:1}]});const A=D.hist;
+  const hs=wb.addWorksheet('Histórico',{views:[{state:'frozen',xSplit:0,ySplit:1,topLeftCell:'A2',activeCell:'A2'}]});const A=D.hist;
   A.forEach((f,i)=>{const row=hs.addRow(f);row.eachCell({includeEmpty:true},c=>{c.border=BR;c.alignment={vertical:'top',wrapText:true};});
     if(i===0)row.eachCell(c=>{c.font={bold:true,color:{argb:BL}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:AZ}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};});
     else if(f[3]==='NO DISPONIBLE'&&!String(f[11]).startsWith('CERRADA'))row.eachCell({includeEmpty:true},c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:MO}};c.font={bold:true};});});
