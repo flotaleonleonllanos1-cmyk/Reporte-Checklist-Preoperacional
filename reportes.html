@@ -68,6 +68,26 @@ tr.sinchk td b{color:#ffb347}.pill.pend{background:#ff9100;color:#1a0f00;font-we
 .bar{display:inline-block;width:70px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;vertical-align:middle;margin-right:8px}.bar i{display:block;height:100%}
 .empty{color:var(--mut);text-align:center;padding:24px}
 #tabs{display:flex;gap:8px;flex-wrap:wrap}html,body{overflow-x:hidden}#dispw{max-width:none!important}
+/* ===== Checklist en el teléfono: tablas → tarjetas ===== */
+@media (max-width:700px){
+  #app{padding-left:8px!important;padding-right:8px!important}
+  .repc:not(.cap){padding-top:58px!important}
+  .repc:not(.cap) .nobtn{top:12px;left:12px;right:62px;flex-wrap:wrap}
+  .repc:not(.cap) .nobtn .btn{padding:7px 10px;font-size:.78rem;width:auto;margin:0}
+  .card:not(.cap) .tw.fijo{height:auto;max-height:70vh;overflow-x:hidden;border:0}
+  .card:not(.cap) table.mini{min-width:0!important;width:100%}
+  .card:not(.cap) table.mini thead{display:none}
+  .card:not(.cap) table.mini,.card:not(.cap) table.mini tbody,.card:not(.cap) table.mini tr,.card:not(.cap) table.mini td{display:block;width:100%}
+  .card:not(.cap) table.mini tr{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:8px 12px}
+  .card:not(.cap) table.mini td{white-space:normal!important;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:5px 0;border:0;text-align:right;font-size:.86rem}
+  .card:not(.cap) table.mini td::before{content:attr(data-l);color:var(--mut);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:left;flex:none;max-width:45%}
+  .card:not(.cap) table.mini td:empty{display:none}
+  .card:not(.cap) table.mini td[colspan]{display:block;text-align:center}.card:not(.cap) table.mini td[colspan]::before{content:none}
+  .card:not(.cap) table.mini td>*{max-width:100%}
+  .card:not(.cap) table.mini .opb{flex-wrap:wrap;justify-content:flex-end}
+  input,select,textarea{font-size:16px}
+}
+
 #carw{max-width:1440px;margin:0 auto;padding:6px 14px 30px}#carw[hidden]{display:none}
 .carh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
 .carf{display:flex;gap:10px;flex-wrap:wrap}.carf label{display:flex;flex-direction:column;gap:4px;font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase}
@@ -226,7 +246,12 @@ const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia(
 if(esIOS&&!standalone)$('inst').hidden=false;
 $('inst').onclick=async()=>{if(instEv){instEv.prompt();await instEv.userChoice;instEv=null;$('inst').hidden=true}else alert('Para instalar en iPhone: toque Compartir (cuadro con flecha ↑) y luego «Agregar a pantalla de inicio».')};
 addEventListener('resize',ajDisp);addEventListener('orientationchange',()=>setTimeout(ajDisp,300));
-$('tbc').onclick=()=>verVista('chk');$('tbd').onclick=()=>verVista('disp');$('tbr').onclick=()=>verVista('car');
+$('tbc').onclick=()=>verVista('chk');
+// ===== Teléfono: cada celda sabe el nombre de su columna (para verse como tarjeta) =====
+(function(){const et=()=>document.querySelectorAll('#app table.mini').forEach(t=>{const H=[...t.querySelectorAll('thead th')].map(th=>th.textContent.replace(/[⇅▲▼↑↓]/g,'').trim());
+  t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(H[i]&&td.dataset.l!==H[i])td.dataset.l=H[i];}));});
+  let tm=null;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(et,60);}).observe($('app'),{childList:true,subtree:true});})();
+$('tbd').onclick=()=>verVista('disp');$('tbr').onclick=()=>verVista('car');
 // ===== 🛒 CARRETILLAS: un cuadrito por placa (foto + cantidad 1/2/3) =====
 let CAR={pl:[],reg:{},un:[],on:false,sede:'',q:'',open:null};
 function abrirCar(){if(CAR.on)return;CAR.on=true;
