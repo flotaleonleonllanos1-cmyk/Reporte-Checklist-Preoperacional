@@ -132,6 +132,13 @@ tr.sinchk td b{color:#ffb347}.pill.pend{background:#ff9100;color:#1a0f00;font-we
 @media (max-width:700px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}.ct.big{grid-column:1/-1;grid-row:auto}.ct.mini .cth b{font-size:.82rem}.cmi small{display:none}}
 
 .carf .carpdf{width:auto;margin:0;align-self:flex-end;padding:10px 18px;background:linear-gradient(180deg,#ff6b6b,#c53030 60%,#8f1f1f);color:#fff;box-shadow:0 3px 10px rgba(197,48,48,.35)}.carf .carpdf:disabled{opacity:.6}
+
+.ct.esp{outline:2px dashed #f2c94c;outline-offset:-5px}.ct.mini.esp .cth b{font-size:.86rem}
+.cql{width:70px;height:34px;border-radius:9px;border:2px solid rgba(255,255,255,.8);background:#fff;color:#1b2430;font-weight:900;font-size:1rem;text-align:center}
+.cqok{height:34px;border-radius:9px;border:0;background:#1b2430;color:#fff;font-weight:800;padding:0 10px;cursor:pointer}
+.cq button.cqok{width:auto;height:34px;border:0;background:#1b2430;color:#fff;font-size:.8rem;padding:0 12px}
+.ct.esp .cth b{white-space:nowrap}.ct.mini.esp .cth b{font-size:.76rem;letter-spacing:.02em}
+.cq .cql{flex:0 0 auto}
 @media (max-width:700px){body.cn #dispw{padding-bottom:96px!important}}#inst[hidden]{display:none}#inst{color:#f2c94c;border-color:rgba(242,201,76,.55)}body{padding-top:env(safe-area-inset-top)}@media (max-width:700px){#tabs:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(8,18,17,.96);backdrop-filter:blur(8px);border-top:1px solid #28403e;box-shadow:0 -6px 20px rgba(0,0,0,.45);flex-wrap:nowrap}body.cn main{padding-bottom:110px}#inst{order:2;padding:7px 10px;font-size:.8rem}}@media (display-mode:standalone){#inst{display:none!important}}@media (max-width:700px){header{padding:12px}header h1{font-size:1.05rem}#tabs{order:3;width:100%}#tabs .btn{flex:1;padding:11px 6px;font-size:.8rem;white-space:nowrap;letter-spacing:.02em}#usr small{display:none}#dispw{padding:0 6px 8px}#dispf{border-radius:10px;min-height:0}}#tabs[hidden]{display:none}#tabs .btn{padding:9px 18px;letter-spacing:.06em}#tabs .btn.g{color:#f2c94c;border-color:rgba(242,201,76,.55)}
 #dispw{max-width:1440px;margin:0 auto;padding:0 14px 20px}#dispw[hidden]{display:none}#dispf{display:block;width:100%;height:700px;min-height:0;overflow:hidden;border:0;border-radius:14px;background:#f4f6f8;box-shadow:0 8px 26px rgba(0,0,0,.35)}.live{font-size:.78rem;color:#13e0c4}.live::before{content:"● ";animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.3}}
 </style></head><body>
@@ -259,28 +266,35 @@ function abrirCar(){if(CAR.on)return;CAR.on=true;
   CAR.un.push(onSnapshot(collection(db,'carretillas'),s=>{CAR.reg={};s.docs.forEach(d=>CAR.reg[d.id]=d.data());pintarCar();},e=>carMsg(e.code==='permission-denied'?'Firebase no dio permiso: publique las reglas nuevas (colección carretillas).':'No se pudieron cargar las carretillas ('+e.code+').')));}
 function carStop(){CAR.un.forEach(f=>{try{f()}catch{}});CAR.un=[];CAR.on=false;}
 function carMsg(t){$('carMsg').textContent=t||'';}
-const carOK=r=>!!(r&&r.foto&&[1,2,3].includes(r.cantidad));
+// BODEGA y TALLER: un cuadrito especial por sede, con cantidad libre (0 o más)
+const ESP=[['BODEGA','🏭'],['TALLER','🔧']];
+function itemsCar(){const q=CAR.q.trim().toUpperCase(),sedes=CAR.sede?[CAR.sede]:['VILLAVICENCIO','YOPAL'];
+  const esp=[];sedes.forEach(s=>ESP.forEach(([n,ic])=>esp.push({placa:n+'_'+s,nombre:n,ic,sede:s,esp:true})));
+  return esp.filter(p=>!q||p.nombre.includes(q)||p.placa.includes(q)).concat(CAR.pl.filter(p=>(!CAR.sede||p.sede===CAR.sede)&&(!q||p.placa.includes(q))));}
+const carOK=(r,esp)=>!!(r&&r.foto&&(esp?Number.isInteger(r.cantidad)&&r.cantidad>=0:[1,2,3].includes(r.cantidad)));
+const esEsp=id=>/^(BODEGA|TALLER)_/.test(id);
 function pintarCar(){if(!CAR.on)return;const q=CAR.q.trim().toUpperCase();
-  const L=CAR.pl.filter(p=>(!CAR.sede||p.sede===CAR.sede)&&(!q||p.placa.includes(q)));
-  const ok=L.filter(p=>carOK(CAR.reg[p.placa])).length,tot=L.length,pc=tot?Math.round(ok/tot*100):0;
+  const L=itemsCar();
+  const ok=L.filter(p=>carOK(CAR.reg[p.placa],p.esp)).length,tot=L.length,pc=tot?Math.round(ok/tot*100):0;
   const sum=L.reduce((a,p)=>a+(+((CAR.reg[p.placa]||{}).cantidad)||0),0);
-  $('carRes').innerHTML=`<span class="ctot">🛒 ${sum} carretilla(s) reportada(s)</span><span class="cv">✔ ${ok} completas</span><span class="cr">✖ ${tot-ok} incompletas</span><span>${tot} placas</span><span class="cbar"><i style="width:${pc}%"></i></span><b>${pc}%</b>`;
-  $('carGrid').innerHTML=L.map(p=>{const r=CAR.reg[p.placa]||{},v=carOK(r),fh=r.act?new Date(r.act).toLocaleString('es-CO',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
-    if(CAR.open!==p.placa)return `<div class="ct mini ${v?'ok':'no'}" data-p="${esc(p.placa)}" data-abrir="1" title="Clic para registrar">
-      <div class="cth"><b>${esc(p.placa)}</b><span class="cic">${v?'✔':'✖'}</span></div>
-      <div class="cmi">${r.foto?`<img src="${r.foto}" alt="">`:'<span class="cno">📷</span>'}<span>🛒 ${r.cantidad||'–'}</span><small>${esc(p.sede.slice(0,5))}</small></div></div>`;
-    return `<div class="ct big ${v?'ok':'no'}" data-p="${esc(p.placa)}">
-      <div class="cth"><b>${esc(p.placa)}</b><span>${esc(p.sede)}</span><button type="button" class="cmin" data-cerrar="1" title="Minimizar">▲</button></div>
+  $('carRes').innerHTML=`<span class="ctot">🛒 ${sum} carretilla(s) reportada(s)</span><span class="cv">✔ ${ok} completas</span><span class="cr">✖ ${tot-ok} incompletas</span><span>${L.filter(p=>!p.esp).length} placas + bodega/taller</span><span class="cbar"><i style="width:${pc}%"></i></span><b>${pc}%</b>`;
+  $('carGrid').innerHTML=L.map(p=>{const r=CAR.reg[p.placa]||{},v=carOK(r,p.esp),nm=p.esp?p.ic+' '+p.nombre:p.placa,tieneQ=p.esp?r.cantidad!=null:!!r.cantidad,fh=r.act?new Date(r.act).toLocaleString('es-CO',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+    if(CAR.open!==p.placa)return `<div class="ct mini ${v?'ok':'no'}${p.esp?' esp':''}" data-p="${esc(p.placa)}" data-abrir="1" title="Clic para registrar">
+      <div class="cth"><b>${esc(nm)}</b><span class="cic">${v?'✔':'✖'}</span></div>
+      <div class="cmi">${r.foto?`<img src="${r.foto}" alt="">`:'<span class="cno">📷</span>'}<span>🛒 ${tieneQ?r.cantidad:'–'}</span><small>${esc(p.sede.slice(0,5))}</small></div></div>`;
+    return `<div class="ct big ${v?'ok':'no'}${p.esp?' esp':''}" data-p="${esc(p.placa)}">
+      <div class="cth"><b>${esc(nm)}</b><span>${esc(p.sede)}</span><button type="button" class="cmin" data-cerrar="1" title="Minimizar">▲</button></div>
       <div class="cfo">${r.foto?`<img src="${r.foto}" alt="Foto ${esc(p.placa)}" data-ver="1">`:'<div class="csf">📷<br>Sin foto</div>'}</div>
-      <div class="cbt"><label class="cb">📸 Tomar<input type="file" accept="image/*" capture="environment" data-up="1" hidden></label><label class="cb">🖼 Subir<input type="file" accept="image/*" data-up="1" hidden></label><button type="button" class="cb del" data-del="1"${r.foto||r.cantidad?'':' disabled'}>🗑 Eliminar</button></div>
-      <div class="cq"><span>Cantidad:</span>${[1,2,3].map(n=>`<button type="button" class="${r.cantidad===n?'on':''}" data-q="${n}">${n}</button>`).join('')}</div>
-      <div class="cst">${v?'✔ COMPLETO':'✖ '+(!r.foto&&!r.cantidad?'SIN REGISTRO':!r.foto?'FALTA FOTO':'FALTA CANTIDAD')}</div>
+      <div class="cbt"><label class="cb">📸 Tomar<input type="file" accept="image/*" capture="environment" data-up="1" hidden></label><label class="cb">🖼 Subir<input type="file" accept="image/*" data-up="1" hidden></label><button type="button" class="cb del" data-del="1"${r.foto||tieneQ?'':' disabled'}>🗑 Eliminar</button></div>
+      ${p.esp?`<div class="cq"><span>Cantidad:</span><input type="number" min="0" step="1" inputmode="numeric" class="cql" value="${tieneQ?r.cantidad:''}" placeholder="0"><button type="button" class="cqok" data-ql="1">Guardar</button></div>`
+        :`<div class="cq"><span>Cantidad:</span>${[1,2,3].map(n=>`<button type="button" class="${r.cantidad===n?'on':''}" data-q="${n}">${n}</button>`).join('')}</div>`}
+      <div class="cst">${v?'✔ COMPLETO':'✖ '+(!r.foto&&!tieneQ?'SIN REGISTRO':!r.foto?'FALTA FOTO':'FALTA CANTIDAD')}</div>
       ${fh?`<div class="cpie">${esc(fh)}${r.por?' · '+esc(String(r.por).split('@')[0]):''}</div>`:''}</div>`;}).join('')||'<div class="empty">No hay placas registradas. Regístrelas en DISPONIBILIDAD → Flota por sede.</div>';}
 function reducir(file){return new Promise((ok,er)=>{const fr=new FileReader();fr.onerror=er;fr.onload=()=>{const im=new Image();im.onerror=er;im.onload=()=>{
   let q=.7,M=1000,url='';for(let k=0;k<5;k++){const s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);url=c.toDataURL('image/jpeg',q);if(url.length<700000)break;M*=.8;q-=.1;}ok(url);};im.src=fr.result;};fr.readAsDataURL(file);});}
-async function carGuardar(placa,datos){const p=CAR.pl.find(x=>x.placa===placa)||{};
-  const nuevo={...(CAR.reg[placa]||{}),...datos};if(carOK(nuevo))setTimeout(()=>{if(CAR.open===placa){CAR.open=null;pintarCar();}},700); // completo → se vuelve a hacer pequeño
+async function carGuardar(placa,datos){const p=itemsCar().find(x=>x.placa===placa)||CAR.pl.find(x=>x.placa===placa)||{sede:placa.split('_')[1]||''};
+  const nuevo={...(CAR.reg[placa]||{}),...datos};if(carOK(nuevo,esEsp(placa)))setTimeout(()=>{if(CAR.open===placa){CAR.open=null;pintarCar();}},700); // completo → se vuelve a hacer pequeño
   await setDoc(doc(db,'carretillas',placa),{placa,sede:p.sede||'',...datos,act:Date.now(),por:(auth.currentUser&&auth.currentUser.email)||''},{merge:true});}
 $('carGrid').addEventListener('change',async e=>{const inp=e.target.closest('input[data-up]');if(!inp||!inp.files[0])return;const t=inp.closest('.ct'),placa=t.dataset.p;
   t.classList.add('sub');carMsg('Subiendo foto de '+placa+'…');
@@ -292,8 +306,10 @@ $('carGrid').addEventListener('click',async e=>{const t=e.target.closest('.ct');
   if(e.target.closest('[data-cerrar]')){CAR.open=null;pintarCar();return;}
   if(e.target.dataset.ver){$('carImg').src=e.target.src;$('carTit').textContent=placa;$('carDlg').showModal();return;}
   if(!b)return;
+  if(b.dataset.ql){const inp=t.querySelector('.cql'),v=inp.value.trim();if(v===''||!/^\d+$/.test(v)){carMsg('Escriba una cantidad válida (número entero, 0 o más).');inp.focus();return;}
+    try{await carGuardar(placa,{cantidad:parseInt(v,10)});carMsg('Cantidad de '+placa.replace('_',' · ')+' guardada: '+v+'.');}catch(err){carMsg('No se pudo guardar la cantidad.');}return;}
   if(b.dataset.q){try{const n=+b.dataset.q,r=CAR.reg[placa]||{};await carGuardar(placa,{cantidad:r.cantidad===n?null:n});}catch(err){carMsg('No se pudo guardar la cantidad de '+placa+'.');}}
-  if(b.dataset.del){if(!confirm('¿Eliminar la foto y la cantidad de '+placa+'? El cuadrito quedará en rojo.'))return;
+  if(b.dataset.del){if(!confirm('¿Eliminar la foto y la cantidad de '+placa.replace('_',' · ')+'? El cuadrito quedará en rojo.'))return;
     try{await deleteDoc(doc(db,'carretillas',placa));carMsg('Registro de '+placa+' eliminado.');}catch(err){carMsg('No se pudo eliminar.');}}});
 $('carSede').onchange=e=>{CAR.sede=e.target.value;pintarCar();};
 $('carQ').oninput=e=>{CAR.q=e.target.value;pintarCar();};
@@ -302,11 +318,11 @@ $('carCerrar').onclick=()=>$('carDlg').close();
 function cargarJsPDF(){return window.jspdf?Promise.resolve():new Promise((ok,er)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';s.onload=ok;s.onerror=er;document.head.appendChild(s);});}
 const dimImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok([i.naturalWidth||1,i.naturalHeight||1]);i.onerror=()=>ok([4,3]);i.src=src;});
 $('carPdf').onclick=async()=>{const b=$('carPdf');const q=CAR.q.trim().toUpperCase();
-  const L=CAR.pl.filter(p=>(!CAR.sede||p.sede===CAR.sede)&&(!q||p.placa.includes(q)));
+  const L=itemsCar();
   if(!L.length){carMsg('No hay placas para el PDF.');return;}
   b.disabled=true;carMsg('Generando PDF…');
   try{await cargarJsPDF();const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'letter'});
-    const W=215.9,H=279.4,M=12,sum=L.reduce((a,p)=>a+(+((CAR.reg[p.placa]||{}).cantidad)||0),0),ok=L.filter(p=>carOK(CAR.reg[p.placa])).length;
+    const W=215.9,H=279.4,M=12,sum=L.reduce((a,p)=>a+(+((CAR.reg[p.placa]||{}).cantidad)||0),0),ok=L.filter(p=>carOK(CAR.reg[p.placa],p.esp)).length;
     const hoy=new Date(),fh=hoy.toLocaleString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
     const cab=(n)=>{pdf.setFillColor(15,37,36);pdf.rect(0,0,W,24,'F');pdf.setTextColor(242,201,76);pdf.setFont('helvetica','bold');pdf.setFontSize(16);pdf.text('LLANOS · CARRETILLAS POR PLACA',M,11);
       pdf.setTextColor(255,255,255);pdf.setFontSize(9);pdf.setFont('helvetica','normal');pdf.text(`${CAR.sede||'TODAS LAS SEDES'} · ${fh}`,M,18);pdf.text('Página '+n,W-M,18,{align:'right'});};
@@ -317,14 +333,14 @@ $('carPdf').onclick=async()=>{const b=$('carPdf');const q=CAR.q.trim().toUpperCa
     pdf.text(`${L.length} placas · ${ok} completas (foto + cantidad) · ${L.length-ok} incompletas`,W/2,47.5,{align:'center'});
     // cuadrícula 2 x 3 por página
     const cols=2,cw=(W-2*M-6)/cols,ch=66;let i=0,y0=58;
-    for(const p of L){const r=CAR.reg[p.placa]||{},v=carOK(r);
+    for(const p of L){const r=CAR.reg[p.placa]||{},v=carOK(r,p.esp),tieneQ=p.esp?r.cantidad!=null:!!r.cantidad;
       const filasPag=pag===1?3:3,yb=pag===1?58:30,k=i%(cols*filasPag);if(i&&k===0){pdf.addPage();pag++;cab(pag);}
       const yy=(pag===1?58:30)+Math.floor((i%(cols*3))/cols)*(ch+5),xx=M+(i%cols)*(cw+6);
       pdf.setDrawColor(v?30:197,v?142:48,v?78:48);pdf.setLineWidth(.8);pdf.setFillColor(v?232:253,v?247:236,v?238:236);pdf.roundedRect(xx,yy,cw,ch,3,3,'FD');
-      pdf.setTextColor(17,17,17);pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text(p.placa,xx+4,yy+8);
+      pdf.setTextColor(17,17,17);pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text(p.esp?p.nombre:p.placa,xx+4,yy+8);
       pdf.setFontSize(8);pdf.setFont('helvetica','normal');pdf.text(p.sede,xx+cw-4,yy+8,{align:'right'});
       pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(v?30:197,v?110:48,v?60:48);
-      pdf.text(`Cantidad: ${r.cantidad||'—'}   ${v?'COMPLETO':(!r.foto&&!r.cantidad?'SIN REGISTRO':!r.foto?'FALTA FOTO':'FALTA CANTIDAD')}`,xx+4,yy+15);
+      pdf.text(`Cantidad: ${tieneQ?r.cantidad:'—'}   ${v?'COMPLETO':(!r.foto&&!tieneQ?'SIN REGISTRO':!r.foto?'FALTA FOTO':'FALTA CANTIDAD')}`,xx+4,yy+15);
       const bx=xx+4,by=yy+18,bw=cw-8,bh=ch-22;
       if(r.foto){const [iw,ih]=await dimImg(r.foto),s=Math.min(bw/iw,bh/ih),w=iw*s,h=ih*s;try{pdf.addImage(r.foto,'JPEG',bx+(bw-w)/2,by+(bh-h)/2,w,h);}catch(e){pdf.text('(foto no disponible)',bx+bw/2,by+bh/2,{align:'center'});}}
       else{pdf.setDrawColor(190,190,190);pdf.setLineWidth(.3);pdf.rect(bx,by,bw,bh);pdf.setTextColor(150,150,150);pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text('SIN FOTO',bx+bw/2,by+bh/2,{align:'center'});}
@@ -333,6 +349,8 @@ $('carPdf').onclick=async()=>{const b=$('carPdf');const q=CAR.q.trim().toUpperCa
     pdf.save(`carretillas_${CAR.sede||'todas'}_${new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10)}.pdf`);carMsg(`PDF descargado: ${L.length} placas · ${sum} carretillas.`);
   }catch(e){console.error(e);carMsg('No se pudo generar el PDF. Revise la conexión e intente de nuevo.');}
   finally{b.disabled=false;}};
+
+$('carGrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('cql')){e.preventDefault();e.target.closest('.ct').querySelector('[data-ql]').click();}});
 
 function login(msg=''){$('usr').innerHTML='';$('app').innerHTML=`<div class="card login"><h2 style="margin:0">Ingresar</h2><p style="color:var(--mut);margin:6px 0 0">Para revisar los reportes del checklist.</p>
   <form id="lf"><label>Correo<input id="em" type="email" required autocomplete="username"></label><label>Contraseña<input id="pw" type="password" required autocomplete="current-password"></label>
