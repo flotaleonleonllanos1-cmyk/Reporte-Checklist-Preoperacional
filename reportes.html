@@ -68,6 +68,10 @@ tr.sinchk td b{color:#ffb347}.pill.pend{background:#ff9100;color:#1a0f00;font-we
 .bar{display:inline-block;width:70px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;vertical-align:middle;margin-right:8px}.bar i{display:block;height:100%}
 .empty{color:var(--mut);text-align:center;padding:24px}
 #tabs{display:flex;gap:8px;flex-wrap:wrap}html,body{overflow-x:hidden}#dispw{max-width:none!important}
+.lnk{background:none;border:0;color:#f2c94c;text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;margin-top:10px;padding:0;width:auto}
+.cta{width:min(420px,92vw)}.cta form{display:flex;flex-direction:column;gap:10px}.cta label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;color:#cfe}
+.cta label small{font-weight:400;color:#9bb}.cta input{background:#0d1716;color:#fff;border:1px solid #2c4442;border-radius:9px;padding:10px;font:inherit;font-size:16px}
+.cta .ctam{margin:0;font-size:.85rem;color:#9bb}.cta .err{min-height:18px;font-size:.84rem;color:#ff8a8a}.cta .btn{margin:0}
 /* ===== Checklist en el teléfono: tablas → tarjetas ===== */
 @media (max-width:700px){
   #app{padding-left:8px!important;padding-right:8px!important}
@@ -144,6 +148,15 @@ tr.sinchk td b{color:#ffb347}.pill.pend{background:#ff9100;color:#1a0f00;font-we
 </style></head><body>
 <header><div><small>LLANOS</small><h1 id="ttl">Reportes · Checklist preoperacional</h1></div><button class="btn g" id="inst" type="button" hidden>📲 Instalar app</button><nav id="tabs" hidden><button class="btn" id="tbc" type="button">📋 CHECKLIST</button><button class="btn g" id="tbd" type="button">🚚 DISPONIBILIDAD</button><button class="btn g" id="tbr" type="button">🛒 CARRETILLAS</button></nav><div id="usr"></div></header>
 <main id="app"></main>
+<dialog id="ctaDlg" class="cdlg cta"><form id="ctaF" method="dialog">
+  <div class="cdh"><b>🔑 Mi cuenta</b><button type="button" class="btn" id="ctaX">✕</button></div>
+  <p class="ctam">Usuario actual: <b id="ctaU"></b></p>
+  <label>Contraseña actual <small>(obligatoria para cualquier cambio)</small><input id="ctaA" type="password" autocomplete="current-password" required></label>
+  <label>Correo nuevo <small>(déjelo vacío si no lo cambia)</small><input id="ctaE" type="email" autocomplete="username" placeholder="nombre@empresa.com"></label>
+  <label>Contraseña nueva <small>(mínimo 6 caracteres; vacío si no la cambia)</small><input id="ctaN" type="password" autocomplete="new-password"></label>
+  <label>Repita la contraseña nueva<input id="ctaR" type="password" autocomplete="new-password"></label>
+  <div class="err" id="ctaM"></div>
+  <button type="submit" class="btn" id="ctaOk">Guardar cambios</button></form></dialog>
 <section id="carw" hidden>
   <div class="carh"><div class="carf"><label>Sede<select id="carSede"><option value="">TODAS LAS SEDES</option><option>VILLAVICENCIO</option><option>YOPAL</option></select></label>
     <label>Buscar placa<input id="carQ" placeholder="Ej: VEO266" autocomplete="off"></label><button type="button" class="btn carpdf" id="carPdf">📄 PDF</button></div><div class="carres" id="carRes"></div></div>
@@ -157,7 +170,7 @@ tr.sinchk td b{color:#ffb347}.pill.pend{background:#ff9100;color:#1a0f00;font-we
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, updateEmail, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDYsewqqh0a0m46vRRN_bP3F6NBYGldyTE",authDomain:"checklist-583f9.firebaseapp.com",projectId:"checklist-583f9",storageBucket:"checklist-583f9.firebasestorage.app",messagingSenderId:"906852823631",appId:"1:906852823631:web:0727d6d9405f2d5be3703a",measurementId:"G-CCPMV617JB"};
 const fa=initializeApp(firebaseConfig),db=getFirestore(fa),auth=getAuth(fa);
 const Q=[['DOC','¿Cuenta con documentación vigente, física o digital?',1],['SEG','¿El cinturón de seguridad se encuentra operativo?',1],['SEG','¿La alarma de reversa funciona correctamente?',1],
@@ -253,6 +266,22 @@ const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia(
 if(esIOS&&!standalone)$('inst').hidden=false;
 $('inst').onclick=async()=>{if(instEv){instEv.prompt();await instEv.userChoice;instEv=null;$('inst').hidden=true}else alert('Para instalar en iPhone: toque Compartir (cuadro con flecha ↑) y luego «Agregar a pantalla de inicio».')};
 addEventListener('resize',ajDisp);addEventListener('orientationchange',()=>setTimeout(ajDisp,300));
+// ===== Mi cuenta: cambiar correo y/o contraseña =====
+function abrirCuenta(){const u=auth.currentUser;if(!u)return;$('ctaU').textContent=u.email;['ctaA','ctaE','ctaN','ctaR'].forEach(i=>$(i).value='');$('ctaM').textContent='';$('ctaM').style.color='';$('ctaDlg').showModal();setTimeout(()=>$('ctaA').focus(),50);}
+$('ctaX').onclick=()=>$('ctaDlg').close();
+$('ctaF').onsubmit=async e=>{e.preventDefault();const u=auth.currentUser,m=$('ctaM'),A=$('ctaA').value,E=$('ctaE').value.trim(),N=$('ctaN').value,R=$('ctaR').value;m.style.color='';
+  if(!E&&!N){m.textContent='Escriba un correo nuevo o una contraseña nueva.';return;}
+  if(N&&N.length<6){m.textContent='La contraseña nueva debe tener mínimo 6 caracteres.';return;}
+  if(N!==R){m.textContent='Las dos contraseñas nuevas no coinciden.';return;}
+  if(E&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(E)){m.textContent='El correo nuevo no es válido.';return;}
+  $('ctaOk').disabled=true;m.textContent='Guardando…';
+  try{await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,A));
+    if(N)await updatePassword(u,N);
+    if(E&&E!==u.email)await updateEmail(u,E);
+    m.style.color='#3ddc84';m.textContent='✔ Cambios guardados.'+(E?' Desde ahora ingrese con '+E+'.':'')+(N?' Use la contraseña nueva la próxima vez.':'');
+    if(E)$('ctaU').textContent=E;setTimeout(()=>{$('ctaDlg').close();if(E)$('usr').querySelector('small').textContent=E;},2200);}
+  catch(x){m.textContent=x.code==='auth/invalid-credential'||x.code==='auth/wrong-password'?'La contraseña actual no es correcta.':x.code==='auth/email-already-in-use'?'Ese correo ya lo usa otra cuenta.':x.code==='auth/operation-not-allowed'?'Para cambiar el correo, Firebase exige verificarlo: cambie solo la contraseña aquí, y el correo desde Firebase → Authentication.':x.code==='auth/weak-password'?'La contraseña nueva es muy débil.':'No se pudo guardar ('+x.code+').';}
+  finally{$('ctaOk').disabled=false;}};
 $('tbc').onclick=()=>verVista('chk');
 // ===== Teléfono: cada celda sabe el nombre de su columna (para verse como tarjeta) =====
 (function(){const et=()=>document.querySelectorAll('#app table.mini').forEach(t=>{const H=[...t.querySelectorAll('thead th')].map(th=>th.textContent.replace(/[⇅▲▼↑↓]/g,'').trim());
@@ -354,11 +383,13 @@ $('carGrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classLi
 
 function login(msg=''){$('usr').innerHTML='';$('app').innerHTML=`<div class="card login"><h2 style="margin:0">Ingresar</h2><p style="color:var(--mut);margin:6px 0 0">Para revisar los reportes del checklist.</p>
   <form id="lf"><label>Correo<input id="em" type="email" required autocomplete="username"></label><label>Contraseña<input id="pw" type="password" required autocomplete="current-password"></label>
-  <button class="btn" type="submit">Ingresar</button><div class="err" id="le">${esc(msg)}</div></form></div>`;
+  <button class="btn" type="submit">Ingresar</button><div class="err" id="le">${esc(msg)}</div><button type="button" class="lnk" id="olv">¿Olvidó su contraseña?</button></form></div>`;
+  $('olv').onclick=async()=>{const em=$('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('le').textContent='Escriba su correo (ej: nombre@empresa.com) y vuelva a pulsar «¿Olvidó su contraseña?».';$('em').focus();return;}
+    try{await sendPasswordResetEmail(auth,em);$('le').style.color='#3ddc84';$('le').textContent='Listo: revise el correo '+em+' (también en spam) y siga el enlace para crear una contraseña nueva.';}catch(x){$('le').style.color='';$('le').textContent=x.code==='auth/user-not-found'?'Ese correo no está registrado.':'No se pudo enviar el correo ('+x.code+').';}};
   $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(x){$('le').textContent=x.code==='auth/invalid-credential'||x.code==='auth/wrong-password'?'Correo o contraseña incorrectos.':x.code==='auth/operation-not-allowed'?'Activa «Correo y contraseña» en Firebase Authentication.':'No se pudo ingresar ('+x.code+').'}}}
 onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}if(!u){document.body.classList.remove('cn');cerrarDisp();login();return}
   $('tabs').hidden=false;document.body.classList.add('cn');
-  $('usr').innerHTML=`<span class="live">En vivo</span> <small style="color:var(--mut);margin:0 8px">${esc(u.email)}</small><button class="btn g" id="out">Salir</button>`;$('out').onclick=()=>signOut(auth);
+  $('usr').innerHTML=`<span class="live">En vivo</span> <small style="color:var(--mut);margin:0 8px">${esc(u.email)}</small><button class="btn g" id="cfg" title="Cambiar correo o contraseña">🔑 Mi cuenta</button> <button class="btn g" id="out">Salir</button>`;$('out').onclick=()=>signOut(auth);$('cfg').onclick=abrirCuenta;
   $('app').innerHTML='<p class="empty">Cargando reportes…</p>';
   onSnapshot(collection(db,'programacion'),s=>{PROG={};s.docs.forEach(d=>PROG[d.id]=d.data());if(vistos)pintar()},()=>{});
   ['Villavicencio','Yopal'].forEach(s=>onSnapshot(doc(db,'config','placas_'+s),d=>{PL[s]=d.exists()?(d.data().placas||[]):[];if(vistos)pintar()},()=>{}));
