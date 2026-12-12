@@ -145,6 +145,35 @@ tr.sinchk td b{color:#ffb347}.pill.pend{background:#ff9100;color:#1a0f00;font-we
 .cq .cql{flex:0 0 auto}
 
 .carf .carbor{width:auto;margin:0;align-self:flex-end;padding:10px 16px;background:linear-gradient(180deg,#3a3f44,#1b1f22);color:#ff8a8a;border:1px solid #ff8a8a;box-shadow:0 3px 10px rgba(0,0,0,.35)}.carf .carbor:hover{background:#c53030;color:#fff}.carf .carbor:disabled{opacity:.6}
+.carf .cargua{width:auto;margin:0;align-self:flex-end;padding:10px 16px;background:linear-gradient(180deg,#3ddc84,#1e8e4e 60%,#146b39);color:#fff;box-shadow:0 3px 10px rgba(30,142,78,.35)}.carf .cargua:disabled{opacity:.6}
+.calbtn{position:relative;align-self:flex-end;width:46px;height:46px;border-radius:10px;border:0;padding:0;cursor:pointer;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.4);overflow:hidden}
+.calbtn .ctop{position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(180deg,#5aa0f0,#1f5fbf)}
+.calbtn .cring{position:absolute;top:-3px;left:10px;right:10px;height:9px;border-left:4px solid #555;border-right:4px solid #555;z-index:1}
+.calbtn b{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:1.15rem;font-weight:900;color:#111}
+.calbtn:hover{transform:translateY(-1px)}
+.caldlg{border:0;padding:0;border-radius:18px;width:min(380px,94vw);background:#fff;color:#111;box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:visible}
+.caldlg::backdrop{background:rgba(0,0,0,.65)}
+.calhd{position:relative;height:44px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#6aaef5,#2a6fd0 60%,#1d56aa)}
+.calhd .rg{position:absolute;top:-12px;width:14px;height:30px;border-radius:7px;background:linear-gradient(90deg,#666,#ddd 45%,#777);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.calhd .rg:nth-child(1){left:70px}.calhd .rg:nth-child(2){right:70px}
+.calx{position:absolute;right:10px;top:8px;border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:8px;width:28px;height:28px;font-weight:900;cursor:pointer}
+.calbody{padding:10px 16px 16px}
+.caltop{display:flex;align-items:baseline;justify-content:center;gap:10px;font-family:Georgia,serif}.caltop span{font-size:1.9rem;font-weight:700}.caltop b{font-size:2.6rem;font-weight:900}
+.calnav{display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px;font-weight:800;color:#1d56aa}
+.calnav button{border:0;background:#eef3fb;color:#1d56aa;border-radius:8px;width:34px;height:30px;font-size:1.2rem;font-weight:900;cursor:pointer}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.calg .cw{font-size:.75rem;font-weight:900;color:#333;padding:3px 0}.calg .cw.fs{color:#c53030}
+.calg .cd{position:relative;font:700 .95rem/1 inherit;padding:9px 0;border-radius:8px;border:0;background:none;color:#222;cursor:pointer}
+.calg .cd.fs{color:#c53030}.calg .cd.fu{color:#c9c9c9;font-weight:500;cursor:default}
+.calg button.cd:hover{background:#eef3fb}
+.calg .cd.gu{background:#d4f7e2;color:#146b39}.calg .cd.gu i{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1e8e4e}
+.calg .cd.hoy{box-shadow:inset 0 0 0 2px #2a6fd0}.calg .cd.sel{background:#2a6fd0!important;color:#fff!important}.calg .cd.sel i{background:#fff}
+.calinfo{margin-top:10px;border-top:1px solid #e3e3e3;padding-top:10px;font-size:.85rem}
+.calinfo h4{margin:0 0 8px;color:#1d56aa}.calp{margin:0;color:#555;text-align:center}.calerr{color:#c53030;margin:0}
+.calr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f4f7fb;border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.calr small{display:block;color:#555;font-size:.72rem;margin-top:2px}
+.calinfo .calpdf{width:auto;margin:0;padding:8px 12px;white-space:nowrap;flex:none;font-size:.8rem;background:linear-gradient(180deg,#ff6b6b,#c53030);color:#fff}
+.calinfo>.calpdf{width:100%;margin-top:4px}
 @media (max-width:700px){body.cn #dispw{padding-bottom:96px!important}}#inst[hidden]{display:none}#inst{color:#f2c94c;border-color:rgba(242,201,76,.55)}body{padding-top:env(safe-area-inset-top)}@media (max-width:700px){#tabs:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(8,18,17,.96);backdrop-filter:blur(8px);border-top:1px solid #28403e;box-shadow:0 -6px 20px rgba(0,0,0,.45);flex-wrap:nowrap}body.cn main{padding-bottom:110px}#inst{order:2;padding:7px 10px;font-size:.8rem}}@media (display-mode:standalone){#inst{display:none!important}}@media (max-width:700px){header{padding:12px}header h1{font-size:1.05rem}#tabs{order:3;width:100%}#tabs .btn{flex:1;padding:11px 6px;font-size:.8rem;white-space:nowrap;letter-spacing:.02em}#usr small{display:none}#dispw{padding:0 6px 8px}#dispf{border-radius:10px;min-height:0}}#tabs[hidden]{display:none}#tabs .btn{padding:9px 18px;letter-spacing:.06em}#tabs .btn.g{color:#f2c94c;border-color:rgba(242,201,76,.55)}
 #dispw{max-width:1440px;margin:0 auto;padding:0 14px 20px}#dispw[hidden]{display:none}#dispf{display:block;width:100%;height:700px;min-height:0;overflow:hidden;border:0;border-radius:14px;background:#f4f6f8;box-shadow:0 8px 26px rgba(0,0,0,.35)}.live{font-size:.78rem;color:#13e0c4}.live::before{content:"● ";animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.3}}
 </style></head><body>
@@ -161,17 +190,21 @@ tr.sinchk td b{color:#ffb347}.pill.pend{background:#ff9100;color:#1a0f00;font-we
   <button type="submit" class="btn" id="ctaOk">Guardar cambios</button></form></dialog>
 <section id="carw" hidden>
   <div class="carh"><div class="carf"><label>Sede<select id="carSede"><option value="">TODAS LAS SEDES</option><option>VILLAVICENCIO</option><option>YOPAL</option></select></label>
-    <label>Buscar placa<input id="carQ" placeholder="Ej: VEO266" autocomplete="off"></label><button type="button" class="btn carpdf" id="carPdf">📄 PDF</button><button type="button" class="btn carbor" id="carBor" title="Borra fotos y cantidades de lo que se está viendo">🗑 BORRAR</button></div><div class="carres" id="carRes"></div></div>
+    <label>Buscar placa<input id="carQ" placeholder="Ej: VEO266" autocomplete="off"></label><button type="button" class="btn carpdf" id="carPdf">📄 PDF</button><button type="button" class="btn carbor" id="carBor" title="Borra fotos y cantidades de lo que se está viendo">🗑 BORRAR</button><button type="button" class="btn cargua" id="carGua" title="Guarda la información de hoy en el calendario">💾 GUARDAR</button><button type="button" class="calbtn" id="carCal" title="Calendario de días guardados"><span class="cring"></span><span class="ctop"></span><b id="calIco"></b></button></div><div class="carres" id="carRes"></div></div>
   <div class="carley"><span class="lv">■</span> Verde: foto + cantidad registradas · <span class="lr">■</span> Rojo: falta foto o cantidad · Toque la foto para verla grande</div>
   <div class="msgc" id="carMsg"></div>
   <div class="cgrid" id="carGrid"></div>
+  <dialog id="calDlg" class="caldlg"><div class="calhd"><span class="rg"></span><span class="rg"></span><button type="button" class="calx" id="calX">✕</button></div>
+    <div class="calbody"><div class="caltop"><span id="calDiaS"></span><b id="calDiaN"></b></div>
+    <div class="calnav"><button type="button" id="calPrev">‹</button><span id="calMes"></span><button type="button" id="calNext">›</button></div>
+    <div class="calg" id="calGrid"></div><div class="calinfo" id="calInfo"></div></div></dialog>
   <dialog id="carDlg" class="cdlg"><div class="cdh"><b id="carTit"></b><button type="button" class="btn" id="carCerrar">✕ Cerrar</button></div><img id="carImg" alt="Foto de carretilla"></dialog>
 </section>
 <section id="dispw" hidden><iframe id="dispf" scrolling="no" title="Disponibilidad de Flota"></iframe></section>
 <dialog id="det"></dialog>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, setDoc, getDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, updateEmail, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDYsewqqh0a0m46vRRN_bP3F6NBYGldyTE",authDomain:"checklist-583f9.firebaseapp.com",projectId:"checklist-583f9",storageBucket:"checklist-583f9.firebasestorage.app",messagingSenderId:"906852823631",appId:"1:906852823631:web:0727d6d9405f2d5be3703a",measurementId:"G-CCPMV617JB"};
 const fa=initializeApp(firebaseConfig),db=getFirestore(fa),auth=getAuth(fa);
@@ -348,38 +381,84 @@ $('carCerrar').onclick=()=>$('carDlg').close();
 // ---- PDF de carretillas: placa, foto y cantidad + total reportado ----
 function cargarJsPDF(){return window.jspdf?Promise.resolve():new Promise((ok,er)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';s.onload=ok;s.onerror=er;document.head.appendChild(s);});}
 const dimImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok([i.naturalWidth||1,i.naturalHeight||1]);i.onerror=()=>ok([4,3]);i.src=src;});
-$('carPdf').onclick=async()=>{const b=$('carPdf');const q=CAR.q.trim().toUpperCase();
-  const L=itemsCar();
-  if(!L.length){carMsg('No hay placas para el PDF.');return;}
-  b.disabled=true;carMsg('Generando PDF…');
-  try{await cargarJsPDF();const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'letter'});
-    const W=215.9,H=279.4,M=12,sum=L.reduce((a,p)=>a+(+((CAR.reg[p.placa]||{}).cantidad)||0),0),ok=L.filter(p=>carOK(CAR.reg[p.placa],p.esp)).length;
-    const hoy=new Date(),fh=hoy.toLocaleString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    const cab=(n)=>{pdf.setFillColor(15,37,36);pdf.rect(0,0,W,24,'F');pdf.setTextColor(242,201,76);pdf.setFont('helvetica','bold');pdf.setFontSize(16);pdf.text('LLANOS · CARRETILLAS POR PLACA',M,11);
-      pdf.setTextColor(255,255,255);pdf.setFontSize(9);pdf.setFont('helvetica','normal');pdf.text(`${CAR.sede||'TODAS LAS SEDES'} · ${fh}`,M,18);pdf.text('Página '+n,W-M,18,{align:'right'});};
+// PDF reutilizable: L = cuadritos, REG = registros, sedeTx/fechaTx para el encabezado
+async function pdfCarretillas(L,REG,sedeTx,fechaTx,archivo,titulo){await cargarJsPDF();const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'letter'});
+    const W=215.9,M=12,sum=L.reduce((a,p)=>a+(+((REG[p.placa]||{}).cantidad)||0),0),ok=L.filter(p=>carOK(REG[p.placa],p.esp)).length;
+    const cab=(n)=>{pdf.setFillColor(15,37,36);pdf.rect(0,0,W,24,'F');pdf.setTextColor(242,201,76);pdf.setFont('helvetica','bold');pdf.setFontSize(16);pdf.text(titulo||'LLANOS · CARRETILLAS POR PLACA',M,11);
+      pdf.setTextColor(255,255,255);pdf.setFontSize(9);pdf.setFont('helvetica','normal');pdf.text(`${sedeTx} · ${fechaTx}`,M,18);pdf.text('Página '+n,W-M,18,{align:'right'});};
     let pag=1;cab(pag);
-    // resumen
     pdf.setFillColor(242,201,76);pdf.roundedRect(M,30,W-2*M,22,3,3,'F');pdf.setTextColor(17,17,17);pdf.setFont('helvetica','bold');pdf.setFontSize(20);
     pdf.text(`TOTAL CARRETILLAS REPORTADAS: ${sum}`,W/2,40,{align:'center'});pdf.setFontSize(10);pdf.setFont('helvetica','normal');
-    pdf.text(`${L.length} placas · ${ok} completas (foto + cantidad) · ${L.length-ok} incompletas`,W/2,47.5,{align:'center'});
-    // cuadrícula 2 x 3 por página
-    const cols=2,cw=(W-2*M-6)/cols,ch=66;let i=0,y0=58;
-    for(const p of L){const r=CAR.reg[p.placa]||{},v=carOK(r,p.esp),tieneQ=p.esp?r.cantidad!=null:!!r.cantidad;
-      const filasPag=pag===1?3:3,yb=pag===1?58:30,k=i%(cols*filasPag);if(i&&k===0){pdf.addPage();pag++;cab(pag);}
+    pdf.text(`${L.length} cuadritos · ${ok} completos (foto + cantidad) · ${L.length-ok} incompletos`,W/2,47.5,{align:'center'});
+    const cols=2,cw=(W-2*M-6)/cols,ch=66;let i=0;
+    for(const p of L){const r=REG[p.placa]||{},v=carOK(r,p.esp),tieneQ=p.esp?r.cantidad!=null:!!r.cantidad;
+      if(i&&i%(cols*3)===0){pdf.addPage();pag++;cab(pag);}
       const yy=(pag===1?58:30)+Math.floor((i%(cols*3))/cols)*(ch+5),xx=M+(i%cols)*(cw+6);
       pdf.setDrawColor(v?30:197,v?142:48,v?78:48);pdf.setLineWidth(.8);pdf.setFillColor(v?232:253,v?247:236,v?238:236);pdf.roundedRect(xx,yy,cw,ch,3,3,'FD');
       pdf.setTextColor(17,17,17);pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text(p.esp?p.nombre:p.placa,xx+4,yy+8);
-      pdf.setFontSize(8);pdf.setFont('helvetica','normal');pdf.text(p.sede,xx+cw-4,yy+8,{align:'right'});
+      pdf.setFontSize(8);pdf.setFont('helvetica','normal');pdf.text(p.sede||'',xx+cw-4,yy+8,{align:'right'});
       pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(v?30:197,v?110:48,v?60:48);
       pdf.text(`Cantidad: ${tieneQ?r.cantidad:'—'}   ${v?'COMPLETO':(!r.foto&&!tieneQ?'SIN REGISTRO':!r.foto?'FALTA FOTO':'FALTA CANTIDAD')}`,xx+4,yy+15);
       const bx=xx+4,by=yy+18,bw=cw-8,bh=ch-22;
-      if(r.foto){const [iw,ih]=await dimImg(r.foto),s=Math.min(bw/iw,bh/ih),w=iw*s,h=ih*s;try{pdf.addImage(r.foto,'JPEG',bx+(bw-w)/2,by+(bh-h)/2,w,h);}catch(e){pdf.text('(foto no disponible)',bx+bw/2,by+bh/2,{align:'center'});}}
+      if(r.foto){const [iw,ih]=await dimImg(r.foto),sc=Math.min(bw/iw,bh/ih),w=iw*sc,h=ih*sc;try{pdf.addImage(r.foto,'JPEG',bx+(bw-w)/2,by+(bh-h)/2,w,h);}catch(e){pdf.text('(foto no disponible)',bx+bw/2,by+bh/2,{align:'center'});}}
       else{pdf.setDrawColor(190,190,190);pdf.setLineWidth(.3);pdf.rect(bx,by,bw,bh);pdf.setTextColor(150,150,150);pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text('SIN FOTO',bx+bw/2,by+bh/2,{align:'center'});}
       if(r.act){pdf.setFontSize(6.5);pdf.setTextColor(90,90,90);pdf.setFont('helvetica','normal');pdf.text(new Date(r.act).toLocaleString('es-CO')+(r.por?' · '+String(r.por).split('@')[0]:''),xx+cw-4,yy+ch-2,{align:'right'});}
       i++;}
-    pdf.save(`carretillas_${CAR.sede||'todas'}_${new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10)}.pdf`);carMsg(`PDF descargado: ${L.length} placas · ${sum} carretillas.`);
+    pdf.save(archivo);return{sum,n:L.length};}
+const hoyISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+$('carPdf').onclick=async()=>{const b=$('carPdf');const L=itemsCar();
+  if(!L.length){carMsg('No hay placas para el PDF.');return;}
+  b.disabled=true;carMsg('Generando PDF…');
+  try{const fh=new Date().toLocaleString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    const r=await pdfCarretillas(L,CAR.reg,CAR.sede||'TODAS LAS SEDES',fh,`carretillas_${CAR.sede||'todas'}_${hoyISO()}.pdf`);carMsg(`PDF descargado: ${r.n} cuadritos · ${r.sum} carretillas.`);
   }catch(e){console.error(e);carMsg('No se pudo generar el PDF. Revise la conexión e intente de nuevo.');}
   finally{b.disabled=false;}};
+
+// ===== 💾 GUARDAR el día (queda en el CALENDARIO; el PDF del día se descarga desde ahí) =====
+$('carGua').onclick=async()=>{const L=itemsCar();if(!L.length){carMsg('No hay nada para guardar.');return;}
+  const dia=hoyISO(),sedes=[...new Set(L.map(p=>p.sede))];
+  if(!confirm(`¿Guardar la información de hoy (${dia.split('-').reverse().join('/')}) de ${CAR.sede||'TODAS LAS SEDES'} en el calendario?\nSi ya se guardó hoy, se actualiza con lo que hay ahora.`))return;
+  const b=$('carGua');b.disabled=true;carMsg('Guardando el día…');
+  try{const por=(auth.currentUser&&auth.currentUser.email)||'',act=Date.now();let n=0;
+    for(let i=0;i<L.length;i+=15){await Promise.all(L.slice(i,i+15).map(p=>{const r=CAR.reg[p.placa]||{};
+      return setDoc(doc(db,'carretillas_hist',dia,'items',p.placa),{placa:p.placa,nombre:p.nombre||'',esp:!!p.esp,sede:p.sede,cantidad:r.cantidad??null,foto:r.foto||'',act:r.act||null,por:r.por||''});}));
+      n+=Math.min(15,L.length-i);carMsg(`Guardando el día… ${n}/${L.length}`);}
+    const res={};sedes.forEach(s=>{const Ls=L.filter(p=>p.sede===s);res[s]={cuadritos:Ls.length,carretillas:Ls.reduce((a,p)=>a+(+((CAR.reg[p.placa]||{}).cantidad)||0),0),completos:Ls.filter(p=>carOK(CAR.reg[p.placa],p.esp)).length,guardado:act,por};});
+    await setDoc(doc(db,'carretillas_hist',dia),{dia,act,por,res},{merge:true});
+    carMsg(`✔ Día ${dia.split('-').reverse().join('/')} guardado en el calendario (${L.length} cuadritos). Ábralo con 📅 para descargar el PDF.`);
+  }catch(e){console.error(e);carMsg(e&&e.code==='permission-denied'?'Firebase no dio permiso: publique las reglas nuevas (carretillas_hist).':'No se pudo guardar el día; intente de nuevo.');}
+  finally{b.disabled=false;}};
+
+// ===== 📅 CALENDARIO de días guardados =====
+const CAL={m:null,dias:{},sel:null};const DSEM=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],MESC=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+async function cargarCal(){try{const s=await getDocs(collection(db,'carretillas_hist'));CAL.dias={};s.docs.forEach(d=>CAL.dias[d.id]=d.data());}catch(e){$('calInfo').innerHTML='<p class="calerr">No se pudo leer el calendario ('+esc(e.code||'')+'). Revise que las reglas tengan carretillas_hist.</p>';}}
+function pintarCal(){const hoy=hoyISO(),[y,m]=CAL.m;const t=new Date(),k=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate(),pd=new Date(y,m,0).getDate();
+  $('calDiaS').textContent=DSEM[t.getDay()]+',';$('calDiaN').textContent=t.getDate();$('calMes').textContent=MESC[m]+' '+y;
+  let h='';['D','L','M','M','J','V','S'].forEach((d,i)=>h+=`<span class="cw${i===0||i===6?' fs':''}">${d}</span>`);
+  for(let i=0;i<k;i++)h+=`<span class="cd fu">${pd-k+i+1}</span>`;
+  for(let d=1;d<=nd;d++){const id=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,g=CAL.dias[id],wd=(k+d-1)%7;
+    h+=`<button type="button" class="cd${g?' gu':''}${id===hoy?' hoy':''}${id===CAL.sel?' sel':''}${wd===0||wd===6?' fs':''}" data-d="${id}"${g?` title="Guardado: ${Object.values(g.res||{}).reduce((a,r)=>a+(r.carretillas||0),0)} carretillas"`:''}>${d}${g?'<i></i>':''}</button>`;}
+  const resto=(7-(k+nd)%7)%7;for(let i=1;i<=resto;i++)h+=`<span class="cd fu">${i}</span>`;
+  $('calGrid').innerHTML=h;pintarInfo();}
+function pintarInfo(){const g=CAL.dias[CAL.sel],f=CAL.sel?CAL.sel.split('-').reverse().join('/'):'';
+  if(!CAL.sel){$('calInfo').innerHTML='<p class="calp">Toque un día marcado en <b style="color:#1e8e4e">verde</b> para ver y descargar su PDF.</p>';return;}
+  if(!g){$('calInfo').innerHTML=`<p class="calp">${f}: no hay información guardada.</p>`;return;}
+  const R=Object.entries(g.res||{});$('calInfo').innerHTML=`<h4>📄 ${f}</h4>${R.map(([s,r])=>`<div class="calr"><div><b>${esc(s)}</b><small>${r.carretillas} carretillas · ${r.completos}/${r.cuadritos} completos · ${new Date(r.guardado).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}${r.por?' · '+esc(String(r.por).split('@')[0]):''}</small></div><button type="button" class="btn calpdf" data-s="${esc(s)}">⬇ PDF</button></div>`).join('')}
+    ${R.length>1?`<button type="button" class="btn calpdf" data-s="">⬇ PDF de todas las sedes</button>`:''}`;}
+async function pdfDia(dia,sede,b){b.disabled=true;const tx=b.textContent;b.textContent='Generando…';
+  try{const s=await getDocs(collection(db,'carretillas_hist',dia,'items'));const REG={},L=[];
+    s.docs.map(d=>d.data()).filter(x=>!sede||x.sede===sede).sort((a,c)=>(c.esp-a.esp)||String(a.placa).localeCompare(c.placa)).forEach(x=>{L.push({placa:x.placa,nombre:x.nombre,esp:x.esp,sede:x.sede});REG[x.placa]=x;});
+    if(!L.length){alert('No hay información guardada para ese día y sede.');return;}
+    await pdfCarretillas(L,REG,sede||'TODAS LAS SEDES','Día '+dia.split('-').reverse().join('/'),`carretillas_${sede||'todas'}_${dia}.pdf`,'LLANOS · CARRETILLAS · REPORTE GUARDADO');}
+  catch(e){console.error(e);alert('No se pudo generar el PDF de ese día.');}
+  finally{b.disabled=false;b.textContent=tx;}}
+$('calIco').textContent=new Date().getDate();
+$('carCal').onclick=async()=>{const t=new Date();CAL.m=[t.getFullYear(),t.getMonth()];CAL.sel=hoyISO();$('calDlg').showModal();$('calInfo').innerHTML='<p class="calp">Cargando…</p>';await cargarCal();pintarCal();};
+$('calPrev').onclick=()=>{let [y,m]=CAL.m;m--;if(m<0){m=11;y--;}CAL.m=[y,m];pintarCal();};
+$('calNext').onclick=()=>{let [y,m]=CAL.m;m++;if(m>11){m=0;y++;}CAL.m=[y,m];pintarCal();};
+$('calX').onclick=()=>$('calDlg').close();
+$('calGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;CAL.sel=b.dataset.d;pintarCal();});
+$('calInfo').addEventListener('click',e=>{const b=e.target.closest('.calpdf');if(b)pdfDia(CAL.sel,b.dataset.s,b);});
 
 $('carGrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('cql')){e.preventDefault();e.target.closest('.ct').querySelector('[data-ql]').click();}});
 // ---- BORRAR: deja en limpio la visual (lo que se está viendo: sede/búsqueda) para empezar de cero ----
